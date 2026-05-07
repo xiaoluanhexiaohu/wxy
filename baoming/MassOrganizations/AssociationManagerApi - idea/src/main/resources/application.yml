@@ -1,0 +1,34 @@
+server:
+  port: 9211
+  servlet:
+    context-path: /association
+  tomcat:
+    threads:
+      max: 200                    # 最大工作线程数（默认200）
+      min-spare: 20               # 最小空闲线程数（默认10）
+    accept-count: 100             # 等待队列长度（默认100）
+    max-connections: 10000        # 最大连接数（默认10000）
+    connection-timeout: 20000     # 连接超时（毫秒）
+
+spring:
+  mvc:
+    static-path-pattern: /**
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://127.0.0.1:3306/association_manager?zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 50       # 连接池最大连接数（默认10，建议50-100）
+      minimum-idle: 10            # 最小空闲连接数（默认10）
+      connection-timeout: 30000   # 连接超时（毫秒）
+      idle-timeout: 600000        # 空闲超时（毫秒）
+      max-lifetime: 1800000       # 连接最大生命周期（毫秒）
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

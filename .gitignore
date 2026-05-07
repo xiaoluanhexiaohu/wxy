@@ -1,0 +1,13 @@
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.zip
+*.rar
+*.7z
+.env
+venv/
+.venv/
+db.sqlite3
+media/

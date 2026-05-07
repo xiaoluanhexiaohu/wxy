@@ -1,0 +1,197 @@
+/* ========================================
+   全局样式重置与字体设置
+   ======================================== */
+
+/* 通配符选择器 - 重置所有元素的内边距和外边距 */
+* {
+    padding: 0;           /* 清除所有元素的内边距 */
+    margin: 0;            /* 清除所有元素的外边距 */
+    /* 设置全局字体优先级：苹果系统字体 -> 微软雅黑 -> 备用字体 */
+    font-family: "Helvetica Neue", Helvetica, "PingFang SC", 
+                 "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", 
+                 Arial, sans-serif;
+}
+
+/* ========================================
+   工具类样式
+   ======================================== */
+
+/* 粉色文字工具类 - 用于需要高亮显示的粉色文字 */
+.text-blue {
+    color: #FF69B4;       /* 改为粉色（热粉色） */
+}
+
+/* ========================================
+   顶部导航栏样式（Header）
+   ======================================== */
+
+/* 顶部固定导航栏容器 */
+.fater-header {
+    position: fixed;      /* 固定定位，滚动时始终在顶部 */
+    left: 0px;            /* 紧贴左侧 */
+    right: 0;             /* 紧贴右侧（宽度自适应） */
+    top: 0;               /* 紧贴顶部 */
+    height: 70px !important;  /* 固定高度（!important 提高优先级） */
+    line-height: 70px;        /* 行高等于高度，实现垂直居中 */
+    background-color: #FFB6C1; /* 背景色（浅粉色） */
+    cursor: pointer;          /* 鼠标悬停显示手型指针 */
+    border-bottom: 1px solid #eee; /* 底部浅灰色边框 */
+}
+
+/* 顶部导航栏 - Logo区域 */
+.fater-header-logo {
+    position: absolute;   /* 绝对定位（相对于父容器 .fater-header） */
+    left: 25px;           /* 距离左侧25px */
+    font-size: 20px;      /* 字体大小 */
+    font-weight: bold;    /* 粗体 */
+    color: #fff;          /* 白色文字 */
+}
+
+/* 顶部导航栏 - 用户信息区域 */
+.fater-header-user {
+    position: absolute;   /* 绝对定位 */
+    right: 35px;          /* 距离右侧35px */
+    color: #fff;          /* 白色文字 */
+}
+
+/* ========================================
+   左侧边栏样式（Sidebar）
+   ======================================== */
+
+/* 左侧固定菜单栏容器 */
+.fater-left {
+    position: fixed;      /* 固定定位 */
+    top: 70px;            /* 距离顶部70px（Header高度） */
+    left: 0;              /* 紧贴左侧 */
+    bottom: 0;            /* 紧贴底部 */
+    width: 200px !important;  /* 固定宽度200px */
+    border-right: 1px solid #eee; /* 右侧浅灰色边框 */
+    background-color: #fff;       /* 白色背景 */
+}
+
+/* 左侧菜单栏内部 Element UI 菜单组件样式覆盖 */
+.fater-left .el-menu {
+    border-right: none;   /* 移除 Element UI 菜单默认的右边框 */
+}
+
+/* 左侧菜单栏中的图标样式（Font Awesome 图标库） */
+.fater-left .fa {
+    margin-right: 10px;   /* 图标右侧间距10px，与文字分开 */
+}
+
+/* ========================================
+   主体内容区域样式（Body）
+   ======================================== */
+
+/* 主体内容容器 - 占据右侧剩余区域 */
+.fater-body {
+    position: absolute;   /* 绝对定位 */
+    left: 200px;          /* 距离左侧200px（侧边栏宽度） */
+    right: 0;             /* 紧贴右侧 */
+    top: 70px;            /* 距离顶部70px（Header高度） */
+    bottom: 0;            /* 紧贴底部 */
+    background-color: #F2F2F2; /* 浅灰色背景 */
+    padding: 15px;        /* 内边距15px */
+}
+
+/* 面包屑导航栏样式 */
+.fater-body-breadcrumb {
+    margin: -15px;        /* 负边距，抵消父容器的内边距 */
+    margin-bottom: 15px;  /* 底部外边距15px，与下方内容隔开 */
+    padding: 10px 15px;   /* 上下10px，左右15px */
+    height: 40px;         /* 固定高度40px */
+    line-height: 40px;    /* 行高等于高度，垂直居中 */
+    cursor: pointer;      /* 鼠标悬停显示手型指针 */
+    background-color: #fff; /* 白色背景 */
+}
+
+/* 主体内容区域 - 卡片容器样式 */
+.fater-body-show .el-card {
+    margin-bottom: 15px;  /* 卡片底部外边距15px */
+}
+
+/* 卡片头部样式 */
+.fater-body-show .el-card__header {
+    padding: 10px 15px;   /* 头部内边距 */
+}
+
+/* 卡片主体内容样式 */
+.fater-body-show .el-card__body {
+    padding: 10px 15px;   /* 主体内容内边距 */
+}
+
+/* ========================================
+   首页面板样式（Dashboard）
+   ======================================== */
+
+/* 首页统计面板容器 - 相对定位 */
+.fater-index-panle {
+    position: relative;   /* 相对定位（子元素绝对定位时以此为参考） */
+    height: 120px;        /* 固定高度120px */
+}
+
+/* 统计数字样式 */
+.fater-index-panle-num {
+    position: absolute;   /* 绝对定位 */
+    top: 15px;            /* 距离顶部15px */
+    font-size: 52px;      /* 大号字体 */
+    font-weight: bold;    /* 粗体 */
+    color: #FF69B4;       /* 改为粉色（热粉色） */
+}
+
+/* 统计描述文字样式 */
+.fater-index-panle-desc {
+    position: absolute;   /* 绝对定位 */
+    bottom: 10px;         /* 距离底部10px */
+    font-size: 16px;      /* 字体大小 */
+}
+
+/* 统计单位文字样式 */
+.fater-index-panle-unit {
+    position: absolute;   /* 绝对定位 */
+    bottom: 10px;         /* 距离底部10px */
+    right: 0;             /* 紧贴右侧 */
+    font-size: 16px;      /* 字体大小 */
+}
+
+/* 欢迎面板样式 */
+.fater-welcome-panel {
+    height: 290px;        /* 固定高度290px */
+    margin-bottom: 15px;  /* 底部外边距15px */
+    border-radius: 5px;   /* 圆角边框5px */
+}
+
+/* ========================================
+   Element UI 按钮样式覆盖（主题色定制）
+   ======================================== */
+
+/* 主要按钮 - 基础样式（覆盖 Element UI 默认蓝色） */
+.el-button--primary {
+    color: #FFF;                      /* 白色文字 */
+    background-color: #FF69B4;        /* 改为粉色背景（热粉色） */
+    border-color: #FF69B4;            /* 改为粉色边框 */
+}
+
+/* 主要按钮 - 链接状态（点击前） */
+.el-button--primary:link {
+    background-color: #FF69B4;
+    border-color: #FF69B4;
+}
+
+/* 主要按钮 - 访问后状态 */
+.el-button--primary:visited {
+    background-color: #FF69B4;
+    border-color: #FF69B4;
+}
+
+/* 主要按钮 - 鼠标悬停状态 */
+.el-button--primary:hover {
+    background-color: #FF69B4;
+    border-color: #FF69B4;
+}
+
+/* 主要按钮 - 点击激活状态 */
+.el-button--primary:active {
+    background-color: #FF69B4;
+    border-color: #FF69B4;
+}
